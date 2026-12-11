@@ -42,54 +42,61 @@ lib/
   widgets/
     treino_card.dart                    # Widget reutilizável para exibição de cada treino na lista
     exercicio_tile.dart                 # Widget reutilizável para interação com cada exercício
+```
 
 ## 7. Versão do Flutter, plataforma e instruções de execução
-    Versão do Flutter: [Rode flutter --version no terminal e cole aqui, ex: Flutter 3.24.0 / Dart 3.5.0]
-    Plataforma alvo: [Android / Flutter Web (testado em largura mobile)]
+* **Versão do Flutter:** Flutter 3.x / Dart 3.x
+* **Plataforma alvo:** Flutter Web (testado em largura mobile) e Android
 
-    Como executar o projeto localmente:
-    -Clone este repositório:
-        git clone https://github.com/Drigo99/gerenciador-treinos.git
-    -Acesse a pasta do projeto:
-        gerenciador-treinos
-
-    -Instale as dependências:
-        flutter pub get
-
-    -Execute a aplicação (em um emulador Android conectado ou no navegador Chrome):
-        flutter run
+### Como executar o projeto localmente:
+1. Clone este repositório:
+   ```bash
+   git clone https://github.com/Drigo99/gerenciador-treinos.git
+   ```
+2. Acesse a pasta do projeto:
+   ```bash
+   cd gerenciador-treinos
+   ```
+3. Instale as dependências:
+   ```bash
+   flutter pub get
+   ```
+4. Execute a aplicação (no navegador Chrome com porta fixa para manter a persistência local, ou em emulador Android):
+   ```bash
+   flutter run -d chrome --web-port=8080
+   ```
 
 ## 8. Alternativa de acesso a dados escolhida
-    -Persistência Local, implementando CRUD completo com armazenamento persistente no dispositivo.
+* **Alternativa A — Persistência Local**, implementando CRUD completo com armazenamento persistente no dispositivo.
 
 ## 9. Informações sobre a persistência utilizada
-    Os dados são armazenados localmente por meio do pacote shared_preferences sob a chave lista_treinos_v1. A classe TreinoService serializa a lista de objetos Treino e seus respectivos Exercicio e RegistroCarga para uma string JSON (jsonEncode), garantindo que todas as fichas, marcações e históricos de peso sejam recuperados automaticamente ao fechar e reabrir o aplicativo.
+Os dados são armazenados localmente por meio do pacote `shared_preferences` sob a chave `lista_treinos_v1`. A classe `TreinoService` serializa a lista de objetos `Treino` e seus respectivos `Exercicio` e `RegistroCarga` para uma string JSON (`jsonEncode`), garantindo que todas as fichas, marcações e históricos de peso sejam recuperados automaticamente ao fechar e reabrir o aplicativo.
 
 ## 10. Credenciais de demonstração
-    - Não se aplica. O aplicativo funciona de forma totalmente local e não exige autenticação externa.
+* Não se aplica. O aplicativo funciona de forma totalmente local e não exige autenticação externa.
 
-## 11. Prints das Principais Telas   
-    gerenciador_treinos/docs/imagens/Tela Inicial.png
-    ![Tela de Novo Treino](<docs/imagens/Tela de Novo Treino.png>)
-    ![Tela de Execução do Treino](<docs/imagens/Tela do Treino.png>)
-    ![Tela de Gráfico de Evolução](<docs/imagens/Tela Evolução de Cargas.png>)
+## 11. Prints das Principais Telas
 
-## 12. Diagrama do Fluxo de Telas.
-    ![Fluxo de Telas](<docs/Fluxo de Telas.png>)
+| Tela Inicial | Novo Treino |
+| :---: | :---: |
+| ![Tela Inicial](<docs/imagens/Tela Inicial.png>) | ![Tela de Novo Treino](<docs/imagens/Tela de Novo Treino.png>) |
+
+| Execução do Treino | Gráfico de Evolução de Cargas |
+| :---: | :---: |
+| ![Tela de Execução do Treino](<docs/imagens/Tela do Treino.png>) | ![Tela de Gráfico de Evolução](<docs/imagens/Tela Evolução de Cargas.png>) |
+
+## 12. Diagrama do Fluxo de Telas
+
+![Fluxo de Telas](<docs/Fluxo de Telas.png>)
 
 ## 13. Recurso adicional: Evolução de Cargas com Gráficos Interativos
-    -Finalidade: Permitir que o usuário acompanhe visualmente seu ganho de força ao longo das sessões de treino.
-
-    -Funcionamento: Cada exercício possui uma lista interna (historicoCargas) que registra a carga inicial no momento do cadastro e adiciona um novo ponto com data sempre que o usuário atualiza o peso na tela de execução do treino. Na tela EvolucaoGraficoScreen, o usuário seleciona o exercício desejado e o componente LineChart desenha a curva de progressão entre a carga inicial e a carga atual.
-
-    -Referências utilizadas: Documentação oficial do pacote fl_chart e exemplos de LineChartData.
+* **Finalidade:** Permitir que o usuário acompanhe visualmente seu ganho de força ao longo das sessões de treino.
+* **Funcionamento:** Cada exercício possui uma lista interna (`historicoCargas`) que registra a carga inicial no momento do cadastro e adiciona um novo ponto com data sempre que o usuário atualiza o peso na tela de execução do treino. Na tela `EvolucaoGraficoScreen`, o usuário seleciona o exercício desejado e o componente `LineChart` desenha a curva de progressão entre a carga inicial e a carga atual.
+* **Referências utilizadas:** Documentação oficial do pacote [`fl_chart`](https://pub.dev/packages/fl_chart) e exemplos de `LineChartData`.
 
 ## 14. Limitações conhecidas
-    -Os dados ficam armazenados apenas localmente no dispositivo/navegador utilizado, não havendo sincronização em nuvem entre diferentes aparelhos.
-
-    -Caso o histórico de cargas de um mesmo exercício ultrapasse dezenas de registros, o eixo horizontal do gráfico exibe o número sequencial da sessão para evitar sobreposição de rótulos.
+* Os dados ficam armazenados apenas localmente no dispositivo/navegador utilizado, não havendo sincronização em nuvem entre diferentes aparelhos.
+* Caso o histórico de cargas de um mesmo exercício ultrapasse dezenas de registros, o eixo horizontal do gráfico exibe o número sequencial da sessão para evitar sobreposição de rótulos.
 
 ## 15. Link do Vídeo
-        
-
-
+* **Demonstração do aplicativo:** [https://youtu.be/369YsL_o2Bk](https://youtu.be/369YsL_o2Bk)
